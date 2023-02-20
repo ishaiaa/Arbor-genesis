@@ -1,0 +1,75 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class InventoryDescription : MonoBehaviour
+{
+    public Text title;
+    public Text description;
+    public Text stats;
+
+    public Image icon;
+    public Sprite defaultIcon;
+
+    private Dictionary<Genes, string> geneNameLookup = new Dictionary<Genes, string>()
+    {
+        {Genes.Color,   "Kolor" },
+        {Genes.Edible,  "Jadalny" },
+        {Genes.Healthy, "Zdrowy" },
+        {Genes.Size,    "Rozmiar" },
+    };
+    
+    public void ClearDescription()
+    {
+        UpdateTitle("");
+        UpdateBottomText("");
+        icon.sprite = defaultIcon;
+        stats.text = "";
+    }
+
+    public void DisplayItemInfo(Item item, ItemType itemType)
+    {
+        UpdateTitle(itemType.displayName);
+        UpdateBottomText(item.description);
+        UpdateSprite(itemType.sprites.defaultSprite);
+        UpdateStats(itemType.type, item.isGenotypeVisible, item.itemGenotype);
+    }
+
+    public void UpdateTitle(string titleText)
+    {
+        title.text = titleText;
+    }
+
+    public void UpdateBottomText(string descriptionText)
+    {
+        description.text = descriptionText;
+    }
+
+    public void UpdateSprite(Sprite displayIcon)
+    {
+        icon.sprite = displayIcon;
+    }
+
+    public void UpdateStats(Types type, bool isGenotypeVisible, Genotype[] genotype) 
+    {
+        string typeText = type == Types.Plant ? "Roœlina" : "Nasiona";
+        string genotypeText = "Nieznany";
+        if (isGenotypeVisible)
+        {
+            genotypeText = "";
+            foreach(Genotype genes in genotype)
+            {
+                genotypeText += string.Format("\n- {0}: {1}", geneNameLookup[genes.gene], genes.allels.GetName());
+            }
+
+        }
+        string finalText = string.Format("Typ: {0}\nGenotyp: {1}", typeText, genotypeText);
+        stats.text = finalText;
+    }
+
+    private void Start()
+    {
+        ClearDescription();
+    }
+}
