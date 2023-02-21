@@ -6,6 +6,8 @@ public class PanelsScaler : MonoBehaviour
 {
     RectTransform objectRectTransform;
 
+    public GameManager gameManager;
+
     public RectTransform workzone;
     public RectTransform bedroom;
     public RectTransform incubator;
@@ -188,21 +190,24 @@ public class PanelsScaler : MonoBehaviour
             UpdateLayout(time);
         }
 
-        if(Input.GetKeyDown(KeyCode.A)) 
+        if (gameManager.isInputEnabled)
         {
-            ClickInteract(Directions.left);
-        }
-        if (Input.GetKeyDown(KeyCode.D))
-        {
-            ClickInteract(Directions.right);
-        }
-        if (Input.GetKeyDown(KeyCode.S))
-        {
-            ClickInteract(Directions.down);
-        }
-        if (Input.GetKeyDown(KeyCode.W))
-        {
-            ClickInteract(Directions.up);
+            if (Input.GetKeyDown(KeyCode.A))
+            {
+                ClickInteract(Directions.left);
+            }
+            if (Input.GetKeyDown(KeyCode.D))
+            {
+                ClickInteract(Directions.right);
+            }
+            if (Input.GetKeyDown(KeyCode.S))
+            {
+                ClickInteract(Directions.down);
+            }
+            if (Input.GetKeyDown(KeyCode.W))
+            {
+                ClickInteract(Directions.up);
+            }
         }
     }
 }
