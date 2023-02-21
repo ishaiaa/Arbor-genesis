@@ -11,12 +11,14 @@ public class PanelsScaler : MonoBehaviour
     public RectTransform incubator;
     public RectTransform stash;
 
+    public InventoryToggle inventoryToggle;
+
     public TitleBanner titleBanner;
 
     bool hasInitialized = false;
     float time = 0f;
 
-    private float width, height;
+    public float width, height;
     public enum Rooms
     {
         Workzone,
@@ -98,6 +100,8 @@ public class PanelsScaler : MonoBehaviour
     };
 
     public Rooms selectedRoom = Rooms.Workzone;
+    public Rooms previousRoom = Rooms.Workzone;
+
     private Vector2 roomOffset = new Vector2(0, 0);
 
     void UpdateLayout(float time)
@@ -155,6 +159,19 @@ public class PanelsScaler : MonoBehaviour
         }
     }
 
+    void ClickInteract(Directions direction)
+    {
+        selectedRoom = turnTable[selectedRoom][direction];
+
+        if(selectedRoom != previousRoom)
+        {
+            titleBanner.CallToast(roomsNames[selectedRoom], 2f);
+            time = 0f;
+            inventoryToggle.ResetTimer();
+            previousRoom = selectedRoom;
+        }
+    }
+
     void Start()
     {
         InitializeVariables();
@@ -173,27 +190,19 @@ public class PanelsScaler : MonoBehaviour
 
         if(Input.GetKeyDown(KeyCode.A)) 
         {
-            selectedRoom = turnTable[selectedRoom][Directions.left];
-            titleBanner.CallToast(roomsNames[selectedRoom], 2f);
-            time = 0f;
+            ClickInteract(Directions.left);
         }
         if (Input.GetKeyDown(KeyCode.D))
         {
-            selectedRoom = turnTable[selectedRoom][Directions.right];
-            titleBanner.CallToast(roomsNames[selectedRoom], 2f);
-            time = 0f;
+            ClickInteract(Directions.right);
         }
         if (Input.GetKeyDown(KeyCode.S))
         {
-            selectedRoom = turnTable[selectedRoom][Directions.down];
-            titleBanner.CallToast(roomsNames[selectedRoom], 2f);
-            time = 0f;
+            ClickInteract(Directions.down);
         }
         if (Input.GetKeyDown(KeyCode.W))
         {
-            selectedRoom = turnTable[selectedRoom][Directions.up];
-            titleBanner.CallToast(roomsNames[selectedRoom], 2f);
-            time = 0f;
+            ClickInteract(Directions.up);
         }
     }
 }

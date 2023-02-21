@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+
+
 public class InventoryDisplay : MonoBehaviour
 {
     Inventory playerInventory;
@@ -13,6 +15,7 @@ public class InventoryDisplay : MonoBehaviour
     public GameObject inventoryGUI;
     public InventoryDescription inventoryDescription;
 
+    
     public void DisplayInventory()
     {
         foreach(Item item in playerInventory.items)
@@ -33,18 +36,18 @@ public class InventoryDisplay : MonoBehaviour
             rectTransform.localPosition = test;
         }
     }
+
     
+
     void Start()
     {
         itemTypes = gameManager.itemTypes;
         playerInventory = gameManager.inventory;
+        
 
         DisplayInventory();
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    
 }

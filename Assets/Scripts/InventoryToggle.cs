@@ -1,0 +1,80 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public struct PositionConfig
+{
+    public Vector2 position;
+    public Vector2 anchorMin;
+    public Vector2 anchorMax;
+
+    public PositionConfig(Vector2 pos, Vector2 aMin, Vector2 aMax)
+    {
+        this.position = pos;
+        this.anchorMin = aMin;
+        this.anchorMax = aMax;
+    }
+}
+
+public class InventoryToggle : MonoBehaviour
+{
+    public PanelsScaler canvasData;
+    public PanelsScaler.Rooms previousRoom;
+
+    float time = 0f;
+
+    bool isOpen = false;
+
+    RectTransform objectRectTransform;
+
+    PositionConfig openPosition = new PositionConfig(new Vector2(0, 0), new Vector2(0f, 0f), new Vector2(1f, 1f));
+    PositionConfig closedPosition = new PositionConfig(new Vector2(0, 0), new Vector2(0f, -1f), new Vector2(1f, 0f));
+
+    void UpdateInventoryPosition(float t)
+    {
+
+        Vector2 destAnchorMin = closedPosition.anchorMin;
+        Vector2 destAnchorMax = closedPosition.anchorMax;
+
+        if (isOpen && canvasData.selectedRoom == PanelsScaler.Rooms.Stash)
+        {
+            destAnchorMin = openPosition.anchorMin;
+            destAnchorMax = openPosition.anchorMax;
+        }
+        objectRectTransform.anchorMin = Vector2.Lerp(objectRectTransform.anchorMin, destAnchorMin, t);
+        objectRectTransform.anchorMax = Vector2.Lerp(objectRectTransform.anchorMax, destAnchorMax, t);
+    }
+
+    public void ResetTimer()
+    {
+        time = 0f;
+    }
+
+    public void ToggleInventory()
+    {
+        isOpen = !isOpen;
+        ResetTimer();
+    }
+
+    void Start()
+    {
+        objectRectTransform = gameObject.GetComponent<RectTransform>();
+        previousRoom = canvasData.selectedRoom;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (time < 1f)
+        {
+            time += Time.deltaTime/2f;
+        }
+
+        if (Input.GetKeyDown(KeyCode.I))
+        {
+            ToggleInventory();
+        }
+
+        UpdateInventoryPosition(time);
+    }
+}
