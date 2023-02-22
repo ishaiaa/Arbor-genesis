@@ -10,6 +10,8 @@ public class MainMenu : MonoBehaviour
 
     [Header("Volume Setting")]
     [SerializeField] private Text volumeTextValue = null;
+    [SerializeField] private Slider volumeSlider = null;
+    [SerializeField] public float defaultVolume = 0.80f;
 
     [Header("Confirmation")]
     [SerializeField] private GameObject confirmationPrompt = null;
@@ -62,5 +64,12 @@ public class MainMenu : MonoBehaviour
     public void SavePlayer()
     {
         SaveSystem.SavePlayer(this);
+    }
+
+    public void LoadPlayer()
+    {
+        PlayerData data = SaveSystem.LoadPlayer();
+
+        volumeIsSet = data.volumeIsSet;
     }
 }
