@@ -19,7 +19,9 @@ public struct PositionConfig
 public class InventoryToggle : MonoBehaviour
 {
     public PanelsScaler canvasData;
-    public PanelsScaler.Rooms previousRoom;
+    PanelsScaler.Rooms previousRoom;
+    public PanelsScaler.Rooms focusRoom;
+    public KeyCode interactionKey;
     public GameManager gameManager;
 
     float time = 0f;
@@ -37,7 +39,7 @@ public class InventoryToggle : MonoBehaviour
         Vector2 destAnchorMin = closedPosition.anchorMin;
         Vector2 destAnchorMax = closedPosition.anchorMax;
 
-        if (isOpen && canvasData.selectedRoom == PanelsScaler.Rooms.Stash)
+        if (isOpen && canvasData.selectedRoom == focusRoom)
         {
             destAnchorMin = openPosition.anchorMin;
             destAnchorMax = openPosition.anchorMax;
@@ -71,7 +73,7 @@ public class InventoryToggle : MonoBehaviour
             time += Time.deltaTime/2f;
         }
 
-        if (gameManager.isInputEnabled && Input.GetKeyDown(KeyCode.I))
+        if (gameManager.isInputEnabled && Input.GetKeyDown(interactionKey))
         {
             ToggleInventory();
         }

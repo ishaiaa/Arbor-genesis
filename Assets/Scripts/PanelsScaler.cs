@@ -2,6 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum Directions
+{
+    up,
+    down,
+    left,
+    right
+};
+
 public class PanelsScaler : MonoBehaviour
 {
     RectTransform objectRectTransform;
@@ -13,7 +21,13 @@ public class PanelsScaler : MonoBehaviour
     public RectTransform incubator;
     public RectTransform stash;
 
+    public GameObject leftArrow;
+    public GameObject rightArrow;
+    public GameObject topArrow;
+    public GameObject bottomArrow;
+
     public InventoryToggle inventoryToggle;
+    public InventoryToggle questBookToggle;
 
     public TitleBanner titleBanner;
 
@@ -29,13 +43,7 @@ public class PanelsScaler : MonoBehaviour
         Stash
     }
 
-    enum Directions
-    {
-        up,
-        down,
-        left,
-        right
-    }
+    
 
     struct PossibleMoves
     {
@@ -161,7 +169,27 @@ public class PanelsScaler : MonoBehaviour
         }
     }
 
-    void ClickInteract(Directions direction)
+    void UpdateArrows()
+    {
+        leftArrow.SetActive(DetermineArrowState(Directions.left));
+        rightArrow.SetActive(DetermineArrowState(Directions.right));
+        topArrow.SetActive(DetermineArrowState(Directions.up));
+        bottomArrow.SetActive(DetermineArrowState(Directions.down));
+    }
+
+    bool DetermineArrowState(Directions direction)
+    {
+        if (turnTable[selectedRoom][direction] == selectedRoom) return false;
+        return true;
+    }
+
+    public void UIClickInteract(int id)
+    {
+        ClickInteract((Directions)id);
+        UpdateArrows();
+    }
+
+    public void ClickInteract(Directions direction)
     {
         selectedRoom = turnTable[selectedRoom][direction];
 
@@ -170,6 +198,7 @@ public class PanelsScaler : MonoBehaviour
             titleBanner.CallToast(roomsNames[selectedRoom], 2f);
             time = 0f;
             inventoryToggle.ResetTimer();
+            questBookToggle.ResetTimer();
             previousRoom = selectedRoom;
         }
     }
