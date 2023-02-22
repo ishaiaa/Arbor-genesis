@@ -2,9 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using TMPro;
 
 public class MainMenu : MonoBehaviour
 {
+
+    [Header("Volume Setting")]
+    [SerializeField] private Text volumeTextValue = null;
+
+    [Header("Confirmation")]
+    [SerializeField] private GameObject confirmationPrompt = null;
+
+    public float volumeIsSet;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -26,5 +38,29 @@ public class MainMenu : MonoBehaviour
     {
         Debug.Log("Quit!");
         Application.Quit();
+    }
+
+    public void SetVolume(float volume)
+    {
+        AudioListener.volume = volume / 100;
+        volumeTextValue.text = volume.ToString("0.0");
+    }
+
+    public void VolumeApply()
+    {
+        volumeIsSet = AudioListener.volume;
+        PlayerPrefs.SetFloat("masterVolume", AudioListener.volume);
+    }
+
+    public IEnumerator ConfirmationBox()
+    {
+        confirmationPrompt.SetActive(true);
+        yield return new WaitForSeconds(2);
+        confirmationPrompt.SetActive(false);
+    }
+
+    public void SavePlayer()
+    {
+        SaveSystem.SavePlayer(this);
     }
 }
