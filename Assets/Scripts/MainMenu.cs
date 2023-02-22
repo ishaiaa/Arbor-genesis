@@ -16,13 +16,27 @@ public class MainMenu : MonoBehaviour
     [Header("Confirmation")]
     [SerializeField] private GameObject confirmationPrompt = null;
 
+    [Header("GlobalSettings")]
+    [SerializeField] private GameObject globalConfiguration = null;
+
     public float volumeIsSet;
 
 
     // Start is called before the first frame update
     void Start()
     {
-        
+        GameObject source = GameObject.Find("SettingsConf") ?? null;
+        if(source == null)
+        {
+            Instantiate(globalConfiguration).name = "SettingsConf";
+
+            GameObject settings = GameObject.Find("SettingsConf") ?? null;
+            if(settings != null)
+            {
+                SettingsConf settingsConf = settings.GetComponent<SettingsConf>();
+                settingsConf.musicVolume = 100f;
+            }
+        }
     }
 
     // Update is called once per frame
