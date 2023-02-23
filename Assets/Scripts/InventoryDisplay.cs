@@ -16,9 +16,13 @@ public class InventoryDisplay : MonoBehaviour
     public InventoryDescription inventoryDescription;
 
     
-    public void DisplayInventory()
+    public void UpdateInventoryDisplay()
     {
-        foreach(Item item in playerInventory.items)
+        foreach (Transform child in inventoryGUI.transform) {
+            Destroy(child.gameObject);
+        }
+
+        foreach (Item item in playerInventory.items)
         {
             GameObject newSlot = Instantiate(inventorySlot);
             InventorySlot slotConfig = newSlot.GetComponent<InventorySlot>();
@@ -31,9 +35,9 @@ public class InventoryDisplay : MonoBehaviour
 
             RectTransform rectTransform = newSlot.GetComponent<RectTransform>();
             rectTransform.localScale = new Vector2(1, 1);
-            Vector3 test = rectTransform.localPosition;
-            test.z = 0;
-            rectTransform.localPosition = test;
+            Vector3 localPos = rectTransform.localPosition;
+            localPos.z = 0;
+            rectTransform.localPosition = localPos;
         }
     }
 
@@ -45,7 +49,7 @@ public class InventoryDisplay : MonoBehaviour
         playerInventory = gameManager.inventory;
         
 
-        DisplayInventory();
+        UpdateInventoryDisplay();
     }
 
     // Update is called once per frame

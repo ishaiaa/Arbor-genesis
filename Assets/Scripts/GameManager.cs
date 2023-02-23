@@ -9,5 +9,5 @@ public class GameManager : MonoBehaviour
     [SerializeField]
     public ItemType[] itemTypes;
     public Quest[] questList;
-    public Inventory inventory;
+    public Inventory inventory = new Inventory();
 }

@@ -22,6 +22,13 @@ public class AllelPair
         if (firstAllel)    return "Homozygota dominatywna";
         return "Homozygota recesywna";
     }
+
+    public byte GetID()
+    {
+        if (firstAllel != secondAllel) return 1;
+        if (firstAllel) return 2;
+        return 0;
+    }
 }
 
 [System.Serializable]

@@ -33,7 +33,7 @@ public class InventoryDescription : MonoBehaviour
         UpdateTitle(itemType.displayName);
         UpdateBottomText(item.description);
         UpdateSprite(itemType.sprites.defaultSprite);
-        UpdateStats(itemType.type, item.isGenotypeVisible, item.itemGenotype);
+        UpdateStats(itemType.type, item.recievedOnDay, item.isGenotypeVisible, item.itemGenotype);
     }
 
     public void UpdateTitle(string titleText)
@@ -51,9 +51,10 @@ public class InventoryDescription : MonoBehaviour
         icon.sprite = displayIcon;
     }
 
-    public void UpdateStats(Types type, bool isGenotypeVisible, Genotype[] genotype) 
+    public void UpdateStats(Types type, int dayRecievedData, bool isGenotypeVisible, Genotype[] genotype)
     {
         string typeText = type == Types.Plant ? "Roœlina" : "Nasiona";
+        string dayRecieved = "Pozyskano dnia " + dayRecievedData;
         string genotypeText = "Nieznany";
         if (isGenotypeVisible)
         {
@@ -64,7 +65,7 @@ public class InventoryDescription : MonoBehaviour
             }
 
         }
-        string finalText = string.Format("Typ: {0}\nGenotyp: {1}", typeText, genotypeText);
+        string finalText = string.Format("{0}\nTyp: {1}\nGenotyp: {2}", dayRecieved, typeText, genotypeText);
         stats.text = finalText;
     }
 

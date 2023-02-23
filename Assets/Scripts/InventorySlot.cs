@@ -15,11 +15,6 @@ public class InventorySlot : MonoBehaviour
         icon.GetComponent<Image>().sprite = itemType.sprites.defaultSprite;
         HideDescription();
     }
-    
-    public void Prprp()
-    {
-        Debug.Log("PRPRPR");
-    }
 
     public void ShowDescription()
     {

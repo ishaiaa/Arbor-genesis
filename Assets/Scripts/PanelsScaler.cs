@@ -186,7 +186,6 @@ public class PanelsScaler : MonoBehaviour
     public void UIClickInteract(int id)
     {
         ClickInteract((Directions)id);
-        UpdateArrows();
     }
 
     public void ClickInteract(Directions direction)
@@ -201,6 +200,8 @@ public class PanelsScaler : MonoBehaviour
             questBookToggle.ResetTimer();
             previousRoom = selectedRoom;
         }
+
+        UpdateArrows();
     }
 
     void Start()

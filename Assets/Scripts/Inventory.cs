@@ -14,4 +14,20 @@ public class Inventory
             items.Add(item);
         }
     }
+
+    public Inventory()
+    {
+        items = new List<Item>();
+    }
+
+    public void AddItem(Item item, int day)
+    {
+        item.recievedOnDay = day;
+        items.Add(item);
+    }
+
+    public void RemoveItem(Item itemReference)
+    {
+        Debug.Log("Not implemented");
+    }
 }
