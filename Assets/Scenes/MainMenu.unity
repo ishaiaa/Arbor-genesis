@@ -2061,7 +2061,7 @@ MonoBehaviour:
       - m_Target: {fileID: 2090300504}
         m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
         m_MethodName: SetVolume
-        m_Mode: 4
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -2936,7 +2936,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   volumeTextValue: {fileID: 0}
-  volumeSlider: {fileID: 0}
+  volumeSlider: {fileID: 1132113288}
   defaultVolume: 0.8
   confirmationPrompt: {fileID: 0}
   globalConfiguration: {fileID: 0}

@@ -9,7 +9,7 @@ public class MainMenu : MonoBehaviour
 {
 
     [Header("Volume Setting")]
-    [SerializeField] private Text volumeTextValue = null;
+    [SerializeField] public Text volumeTextValue = null;
     [SerializeField] private Slider volumeSlider = null;
     [SerializeField] public float defaultVolume = 0.80f;
 
@@ -59,7 +59,7 @@ public class MainMenu : MonoBehaviour
     public void SetVolume(float volume)
     {
         AudioListener.volume = volume / 100;
-        volumeTextValue.text = volume.ToString("0.0");
+        //volumeTextValue.text = volume.ToString("0.0");
     }
 
     public void VolumeApply()
