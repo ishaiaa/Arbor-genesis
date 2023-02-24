@@ -12,6 +12,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] public Text volumeTextValue = null;
     [SerializeField] private Slider volumeSlider = null;
     [SerializeField] public float defaultVolume = 0.80f;
+    [SerializeField] public Slider volumeEffectsSlider = null;
 
     [Header("Confirmation")]
     [SerializeField] private GameObject confirmationPrompt = null;
@@ -35,6 +36,7 @@ public class MainMenu : MonoBehaviour
             {
                 SettingsConf settingsConf = settings.GetComponent<SettingsConf>();
                 settingsConf.musicVolume = 100f;
+                settingsConf.sfxVolume = 100f;
             }
         }
     }
@@ -60,6 +62,16 @@ public class MainMenu : MonoBehaviour
     {
         AudioListener.volume = volume * 10;
         //volumeTextValue.text = volume.ToString("0.0");
+    }
+
+    public void UpdateSFXVolume(float value)
+    {
+        GameObject settings = GameObject.Find("SettingsConf") ?? null;
+        if (settings != null)
+        {
+            SettingsConf settingsConf = settings.GetComponent<SettingsConf>();
+            settingsConf.sfxVolume = value;
+        }
     }
 
     public void VolumeApply()
