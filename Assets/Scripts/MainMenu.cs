@@ -58,7 +58,7 @@ public class MainMenu : MonoBehaviour
 
     public void SetVolume(float volume)
     {
-        AudioListener.volume = volume / 100;
+        AudioListener.volume = volume * 10;
         //volumeTextValue.text = volume.ToString("0.0");
     }
 
