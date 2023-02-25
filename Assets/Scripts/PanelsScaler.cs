@@ -53,7 +53,7 @@ public class PanelsScaler : MonoBehaviour
 
     Dictionary<Rooms, RectTransform> roomsReferences;
 
-    Dictionary<Rooms, string> roomsNames = new Dictionary<Rooms, string>()
+    public Dictionary<Rooms, string> roomsNames = new Dictionary<Rooms, string>()
     {
         {Rooms.Workzone,    "Pracownia" },
         {Rooms.Bedroom,     "Sypialnia" },
@@ -175,6 +175,8 @@ public class PanelsScaler : MonoBehaviour
         rightArrow.SetActive(DetermineArrowState(Directions.right));
         topArrow.SetActive(DetermineArrowState(Directions.up));
         bottomArrow.SetActive(DetermineArrowState(Directions.down));
+
+        gameManager.GetComponent<InventoryInteraction>().CancelInteraction();
     }
 
     bool DetermineArrowState(Directions direction)

@@ -26,6 +26,15 @@ public class Inventory
         items.Add(item);
     }
 
+    public bool IsDuplicate(Item item)
+    {
+        foreach(Item inventoryItem in items)
+        {
+            if (inventoryItem.Equals(item)) return true;
+        }
+        return false;
+    }
+
     public void RemoveItem(Item itemReference)
     {
         Debug.Log("Not implemented");

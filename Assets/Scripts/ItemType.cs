@@ -7,6 +7,8 @@ public enum Types
 {
     Plant,
     Seeds,
+    Pollen,
+    Generic
 }
 
 [System.Serializable]

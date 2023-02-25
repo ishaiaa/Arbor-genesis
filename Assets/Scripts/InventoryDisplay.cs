@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 
@@ -14,9 +15,10 @@ public class InventoryDisplay : MonoBehaviour
     public GameObject inventorySlot;
     public GameObject inventoryGUI;
     public InventoryDescription inventoryDescription;
+    public InventoryInteraction inventoryInteraction;
 
     
-    public void UpdateInventoryDisplay()
+    public void UpdateInventoryDisplay(Types filterItems = Types.Generic, int typeReference = -1)
     {
         foreach (Transform child in inventoryGUI.transform) {
             Destroy(child.gameObject);
@@ -24,13 +26,23 @@ public class InventoryDisplay : MonoBehaviour
 
         foreach (Item item in playerInventory.items)
         {
+            if(filterItems != Types.Generic && filterItems != itemTypes[item.itemTypeReference].type)
+            {
+                continue;
+            }
+            if(typeReference != -1 && item.itemTypeReference != typeReference)
+            {
+                continue;
+            }
+
             GameObject newSlot = Instantiate(inventorySlot);
             InventorySlot slotConfig = newSlot.GetComponent<InventorySlot>();
             
             slotConfig.itemData = item;
             slotConfig.itemType = itemTypes[item.itemTypeReference];
             slotConfig.displayReference = inventoryDescription;
-            
+            slotConfig.inventoryInteractionReference = inventoryInteraction;
+
             newSlot.transform.parent = inventoryGUI.transform;
 
             RectTransform rectTransform = newSlot.GetComponent<RectTransform>();

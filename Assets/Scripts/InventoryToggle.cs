@@ -23,6 +23,9 @@ public class InventoryToggle : MonoBehaviour
     public PanelsScaler.Rooms focusRoom;
     public KeyCode interactionKey;
     public GameManager gameManager;
+    public InventoryInteraction inventoryInteraction;
+    public InventoryDisplay inventoryDisplay;
+    public InteractionType[] interactionOverrides;
 
     float time = 0f;
 
@@ -39,13 +42,28 @@ public class InventoryToggle : MonoBehaviour
         Vector2 destAnchorMin = closedPosition.anchorMin;
         Vector2 destAnchorMax = closedPosition.anchorMax;
 
-        if (isOpen && canvasData.selectedRoom == focusRoom)
+        if (IsOpenAllowed())
         {
             destAnchorMin = openPosition.anchorMin;
             destAnchorMax = openPosition.anchorMax;
         }
         objectRectTransform.anchorMin = Vector2.Lerp(objectRectTransform.anchorMin, destAnchorMin, t);
         objectRectTransform.anchorMax = Vector2.Lerp(objectRectTransform.anchorMax, destAnchorMax, t);
+    }
+
+    public bool IsOpenAllowed()
+    {
+        if (isOpen && canvasData.selectedRoom == focusRoom) return true;
+        
+        if (isOpen && inventoryInteraction.isInteracting)
+        {
+            InteractionType interaction = inventoryInteraction.currentInteraction;
+            foreach(InteractionType interactionOverride in interactionOverrides)
+            {
+                if (interactionOverride == interaction) return true;
+            }
+        }
+        return false;
     }
 
     public void ResetTimer()
@@ -56,6 +74,14 @@ public class InventoryToggle : MonoBehaviour
     public void ToggleInventory()
     {
         isOpen = !isOpen;
+        if (canvasData.selectedRoom == focusRoom) inventoryDisplay.UpdateInventoryDisplay();
+        ResetTimer();
+    }
+
+    public void ToggleInventory(bool state)
+    {
+        isOpen = state;
+        if (canvasData.selectedRoom == focusRoom) inventoryDisplay.UpdateInventoryDisplay();
         ResetTimer();
     }
 

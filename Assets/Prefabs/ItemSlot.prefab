@@ -95,8 +95,8 @@ MonoBehaviour:
   itemData:
     itemTypeReference: 0
     description: 
+    recievedOnDay: 0
     isGenotypeVisible: 0
-    itemSprite: {fileID: 0}
     itemGenotype: []
   itemType:
     id: 0
@@ -108,6 +108,7 @@ MonoBehaviour:
       alternateSprites: []
     relatedTo: 0
   displayReference: {fileID: 0}
+  inventoryInteractionReference: {fileID: 0}
 --- !u!114 &505819216138062641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144,6 +145,22 @@ MonoBehaviour:
         - m_Target: {fileID: 505819216138062654}
           m_TargetAssemblyTypeName: InventorySlot, Assembly-CSharp
           m_MethodName: HideDescription
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 505819216138062654}
+          m_TargetAssemblyTypeName: InventorySlot, Assembly-CSharp
+          m_MethodName: ClickInteract
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
