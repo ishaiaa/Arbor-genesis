@@ -10,6 +10,7 @@ public class DayCycle : MonoBehaviour
     public TitleBanner titleBanner;
     public Image blindingPanel;
     public GameManager gameManager;
+    public IncubatorsManager incubatorsManager;
 
     float time = 1f;
     bool sleepEnded = true;
@@ -31,6 +32,7 @@ public class DayCycle : MonoBehaviour
         sleepEnded = false;
         gameManager.isInputEnabled = false;
         blindingPanel.raycastTarget = true;
+        incubatorsManager.SleepGrow();
         dayNumber++;
     }
 

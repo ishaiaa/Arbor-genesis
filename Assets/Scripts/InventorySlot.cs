@@ -9,11 +9,26 @@ public class InventorySlot : MonoBehaviour
     public Item itemData;
     public ItemType itemType;
     public InventoryDescription displayReference;
+    public InventoryInteraction inventoryInteractionReference;
 
     void Start()
     {
-        icon.GetComponent<Image>().sprite = itemType.sprites.defaultSprite;
+        icon.GetComponent<Image>().sprite = DetermineSprite(itemData);
         HideDescription();
+    }
+
+    public Sprite DetermineSprite(Item item)
+    {
+        if (itemType.type != Types.Plant)
+        {
+            return itemType.sprites.defaultSprite;
+        }
+        Genotype itemColor = item.GetGenotypeData(Genes.Color);
+        if (itemColor.allels.GetID() == 0)
+        {
+            return itemType.sprites.alternateSprites[1];
+        }
+        return itemType.sprites.defaultSprite;
     }
 
     public void ShowDescription()
@@ -28,5 +43,10 @@ public class InventorySlot : MonoBehaviour
         displayReference.ClearDescription();
         gameObject.GetComponent<Image>().color = new Color(0, 0, 0, 0.2f);
         icon.GetComponent<Image>().color = new Color(0.5f, 0.5f, 0.5f, 0.2f);
+    }
+
+    public void ClickInteract()
+    {
+        inventoryInteractionReference.InventorySlotClick(gameObject);
     }
 }

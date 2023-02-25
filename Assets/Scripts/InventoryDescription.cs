@@ -32,8 +32,22 @@ public class InventoryDescription : MonoBehaviour
     {
         UpdateTitle(itemType.displayName);
         UpdateBottomText(item.description);
-        UpdateSprite(itemType.sprites.defaultSprite);
+        UpdateSprite(DetermineSprite(item, itemType));
         UpdateStats(itemType.type, item.recievedOnDay, item.isGenotypeVisible, item.itemGenotype);
+    }
+
+    public Sprite DetermineSprite(Item item, ItemType itemType)
+    {
+        if (itemType.type != Types.Plant)
+        {
+            return itemType.sprites.defaultSprite;
+        }
+        Genotype itemColor = item.GetGenotypeData(Genes.Color);
+        if (itemColor.allels.GetID() == 0)
+        {
+            return itemType.sprites.alternateSprites[1];
+        }
+        return itemType.sprites.defaultSprite;
     }
 
     public void UpdateTitle(string titleText)
