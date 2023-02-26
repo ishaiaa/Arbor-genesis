@@ -15,7 +15,11 @@ public class InventoryInteraction : MonoBehaviour
 {
     public GameManager gameManager;
     public PanelsScaler panelsScaler;
+
     public IncubatorsManager incubatorsManager;
+    public GeneMachine geneMachine;
+    public PollenExtractor pollenExtractor;
+
     public InventoryToggle inventoryToggle;
 
     public bool isInteracting = false;
@@ -41,6 +45,16 @@ public class InventoryInteraction : MonoBehaviour
         if (currentInteraction == InteractionType.Seeding)
         {
             incubatorsManager.Seed(item);
+        }
+
+        if (currentInteraction == InteractionType.Researching)
+        {
+            geneMachine.ResearchGenotype(item);
+        }
+
+        if (currentInteraction == InteractionType.Extracting)
+        {
+            pollenExtractor.ExtractGenotype(item);
         }
 
         inventoryToggle.ToggleInventory(false);

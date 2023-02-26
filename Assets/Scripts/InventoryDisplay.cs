@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 public class InventoryDisplay : MonoBehaviour
 {
-    Inventory playerInventory;
+    public Inventory playerInventory;
     ItemType[] itemTypes;
 
     public GameManager gameManager;
@@ -30,7 +30,11 @@ public class InventoryDisplay : MonoBehaviour
             {
                 continue;
             }
-            if(typeReference != -1 && itemTypes[item.itemTypeReference].relatedTo != typeReference)
+            if(typeReference >= 0 && itemTypes[item.itemTypeReference].relatedTo != typeReference)
+            {
+                continue;
+            }
+            if(typeReference == -2 && item.isGenotypeVisible)
             {
                 continue;
             }

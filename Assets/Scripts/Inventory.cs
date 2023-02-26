@@ -37,6 +37,13 @@ public class Inventory
 
     public void RemoveItem(Item itemReference)
     {
-        Debug.Log("Not implemented");
+        foreach(Item itemslot in items)
+        {
+            if (itemReference.Equals(itemslot))
+            {
+                items.Remove(itemslot);
+                return;
+            }
+        }
     }
 }

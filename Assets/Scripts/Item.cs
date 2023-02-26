@@ -24,10 +24,10 @@ public class Item
 
     public bool Equals(Item comparedItem)
     {
-        if (itemTypeReference != comparedItem.itemTypeReference) return false;
-        if (description != comparedItem.description) return false;
-        if (isGenotypeVisible != comparedItem.isGenotypeVisible) return false;
-        if (itemGenotype.Length != comparedItem.itemGenotype.Length) return false;
+        if (itemTypeReference != comparedItem.itemTypeReference)        return false;
+        if (description != comparedItem.description)                    return false;
+        if (isGenotypeVisible != comparedItem.isGenotypeVisible)        return false;
+        if (itemGenotype.Length != comparedItem.itemGenotype.Length)    return false;
 
         foreach(Genotype genotype in itemGenotype)
         {
@@ -36,6 +36,39 @@ public class Item
             if (genotype.allels.GetID() != comparedItemGenotype.allels.GetID()) return false;
         }
         
+        return true;
+    }
+
+    public bool EqualsStrict(Item comparedItem)
+    {
+        if (itemTypeReference != comparedItem.itemTypeReference)        return false;
+        if (description != comparedItem.description)                    return false;
+        if (isGenotypeVisible != comparedItem.isGenotypeVisible)        return false;
+        if (itemGenotype.Length != comparedItem.itemGenotype.Length)    return false;
+        if (recievedOnDay != comparedItem.recievedOnDay)                return false;
+
+        foreach (Genotype genotype in itemGenotype)
+        {
+            Genotype comparedItemGenotype = comparedItem.GetGenotypeData(genotype.gene);
+            if (comparedItemGenotype == null) return false;
+            if (genotype.allels.GetID() != comparedItemGenotype.allels.GetID()) return false;
+        }
+
+        return true;
+    }
+
+    public bool EqualsNoDescription(Item comparedItem)
+    {
+        if (itemTypeReference != comparedItem.itemTypeReference) return false;
+        if (itemGenotype.Length != comparedItem.itemGenotype.Length) return false;
+
+        foreach (Genotype genotype in itemGenotype)
+        {
+            Genotype comparedItemGenotype = comparedItem.GetGenotypeData(genotype.gene);
+            if (comparedItemGenotype == null) return false;
+            if (genotype.allels.GetID() != comparedItemGenotype.allels.GetID()) return false;
+        }
+
         return true;
     }
 

@@ -152,11 +152,7 @@ public class Incubator : MonoBehaviour
 
             Debug.Log(gameManager.inventory.IsDuplicate(currentItem));
 
-
-            if (!gameManager.inventory.IsDuplicate(currentItem))
-            {
-                gameManager.inventory.AddItem(currentItem, dayRecieved);
-            }
+            gameManager.inventory.AddItem(currentItem, dayRecieved);
 
             currentItem = null;
             currentState = IncubatorState.Empty;
@@ -172,10 +168,10 @@ public class Incubator : MonoBehaviour
             currentItem.itemTypeReference = itemTypes[currentItem.itemTypeReference].relatedTo;
 
             currentItem = currentItem.CrossGenotypes(pollenItem);
-            currentItem.isGenotypeVisible = true;
 
             if (!gameManager.inventory.IsDuplicate(currentItem))
             {
+                currentItem.isGenotypeVisible = false;
                 gameManager.inventory.AddItem(currentItem, dayRecieved);
             }
 

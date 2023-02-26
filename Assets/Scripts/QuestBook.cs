@@ -19,7 +19,7 @@ public class QuestBook : MonoBehaviour
     public Sprite inactiveSprite;
 
     int questNumberValue = 1;
-    int maxQuests;
+    int maxQuests = 0;
 
     void UpdateArrows()
     {
@@ -78,18 +78,31 @@ public class QuestBook : MonoBehaviour
         questDetails.text = detailsText;
 
         //Complete Button
-        button.GetComponent<Image>().sprite = questData.status == QuestStatus.Active ? activeSprite : inactiveSprite;
+        button.GetComponent<Image>().sprite = questData.status != QuestStatus.Completed ? activeSprite : inactiveSprite;
 
         string resultText = questData.status == QuestStatus.Active ? "Zakoñcz zadanie" : "Niedostêpny";
         resultText = questData.status == QuestStatus.Completed ? "Ukoñczony" : resultText;
+        resultText = questData.status == QuestStatus.New ? "Rozpocznij" : resultText;
         button.GetComponentInChildren<Text>().text = resultText;
-        button.enabled = questData.status == QuestStatus.Active;
+        button.enabled = questData.status != QuestStatus.Completed;
+    }
+
+    public void UpdateQuestCount()
+    {
+        maxQuests = 0;
+        foreach (Quest quest in gameManager.questList)
+        {
+            if (quest.status == QuestStatus.Hidden) continue;
+            maxQuests++;
+        }
+
+
+        UpdateArrows();
     }
 
     void Start()
     {
-        maxQuests = gameManager.questList.Length;
-        UpdateArrows();
+        UpdateQuestCount();
         UpdatePageContent(1);
     }
 

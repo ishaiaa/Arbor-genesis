@@ -9,12 +9,7 @@ public class QuestManager : MonoBehaviour
     public QuestBook questBook;
     public InventoryDisplay inventoryDisplay;
 
-    public int activeQuest;
-
-    void Start()
-    {
-        ActivateQuest(1);
-    }
+    public int activeQuest = -1;
 
     void ActivateQuest(int questID)
     {
@@ -27,7 +22,7 @@ public class QuestManager : MonoBehaviour
         {
             gameManager.inventory.AddItem(item, dayCycle.dayNumber);
         }
-
+        questBook.UpdatePageContent(activeQuest);
         inventoryDisplay.UpdateInventoryDisplay();
     }
 
@@ -45,6 +40,27 @@ public class QuestManager : MonoBehaviour
         inventoryDisplay.UpdateInventoryDisplay();
     }
 
+    public void ClickInteract()
+    {
+        Debug.Log("QUEST CLICK" + activeQuest);
+        if(activeQuest == -1)
+        {
+            Debug.Log("QUEST SIE ROZPOCZYNA");
+            int ids = 1;
+            foreach (Quest quest in gameManager.questList)
+            {
+                if(quest.status == QuestStatus.New)
+                {
+                    ActivateQuest(ids);
+                    return;
+                }
+                ids++;
+            }
+            return;
+        }
+        VerifyQuest();
+    }
+
     public void VerifyQuest()
     {
         bool result = VerifyItemsCriteria();
@@ -52,8 +68,17 @@ public class QuestManager : MonoBehaviour
         {
             CompleteQuest(activeQuest);
             questBook.UpdatePageContent(activeQuest);
-            StartNextQuest();
+            UnlockQuest(activeQuest + 1);
+            activeQuest = -1;
         }
+    }
+
+    void UnlockQuest(int number)
+    {
+        if (number > gameManager.questList.Length) return;
+        Quest selectedQuest = gameManager.questList[number - 1];
+        selectedQuest.status = QuestStatus.New;
+        questBook.UpdateQuestCount();
     }
 
     void StartNextQuest()
@@ -103,14 +128,5 @@ public class QuestManager : MonoBehaviour
         }
 
         return isCriteriaMet;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        //sprawdü kaøde kryterium
-            //porÛwnaj kaødy element ekwipunku
-                //sprawdü typ przedmiotu
-                    //sprawdü kaødy gen
     }
 }
