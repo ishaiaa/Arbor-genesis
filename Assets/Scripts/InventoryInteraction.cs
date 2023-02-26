@@ -38,6 +38,11 @@ public class InventoryInteraction : MonoBehaviour
             incubatorsManager.Plant(item);
         }
 
+        if (currentInteraction == InteractionType.Seeding)
+        {
+            incubatorsManager.Seed(item);
+        }
+
         inventoryToggle.ToggleInventory(false);
     }
 
@@ -58,5 +63,11 @@ public class InventoryInteraction : MonoBehaviour
         inventoryToggle.ToggleInventory(false);
 
         incubatorsManager.selectedIncubator = -1;
+    }
+
+    public void CancelInteractionOnly()
+    {
+        isInteracting = false;
+        currentInteraction = InteractionType.Idle;
     }
 }

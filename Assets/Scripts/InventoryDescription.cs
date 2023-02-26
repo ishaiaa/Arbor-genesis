@@ -67,7 +67,9 @@ public class InventoryDescription : MonoBehaviour
 
     public void UpdateStats(Types type, int dayRecievedData, bool isGenotypeVisible, Genotype[] genotype)
     {
-        string typeText = type == Types.Plant ? "Roœlina" : "Nasiona";
+        string typeText = type == Types.Plant  ? "Roœlina" : "Nasiona";
+               typeText = type == Types.Pollen ? "Py³ek" : typeText;
+
         string dayRecieved = "Pozyskano dnia " + dayRecievedData;
         string genotypeText = "Nieznany";
         if (isGenotypeVisible)

@@ -27,6 +27,7 @@ public class Incubator : MonoBehaviour
     ItemType[] itemTypes;
 
     public Item currentItem = null;
+    public Item pollenItem = null;
 
     void Start()
     {
@@ -131,9 +132,7 @@ public class Incubator : MonoBehaviour
 
         if (plantReference != currentItem.itemTypeReference) return;
 
-        Item pollen = item;
-        
-        //CROSS GENES
+        pollenItem = item;
 
         currentState = IncubatorState.Seeded;
 
@@ -172,6 +171,9 @@ public class Incubator : MonoBehaviour
             currentItem.description = "Nasiona roœliny wychodowanej w inkubatorze";
             currentItem.itemTypeReference = itemTypes[currentItem.itemTypeReference].relatedTo;
 
+            currentItem = currentItem.CrossGenotypes(pollenItem);
+            currentItem.isGenotypeVisible = true;
+
             if (!gameManager.inventory.IsDuplicate(currentItem))
             {
                 gameManager.inventory.AddItem(currentItem, dayRecieved);
@@ -180,7 +182,6 @@ public class Incubator : MonoBehaviour
             currentItem = null;
             currentState = IncubatorState.Empty;
             UpdateSprite();
-
         }
     }
 }

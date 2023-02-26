@@ -16,6 +16,12 @@ public class AllelPair
     public bool firstAllel;
     public bool secondAllel;
 
+    public AllelPair(bool first, bool second)
+    {
+        this.firstAllel = first;
+        this.secondAllel = second;
+    }
+
     public string GetName()
     {
         if (firstAllel != secondAllel)      return "Heterozygota";
@@ -41,5 +47,30 @@ public class Genotype
     {
         gene = type;
         allels = genesPair;
+    }
+
+    public Genotype CrossGenotype(Genotype foreginGene, int possibility = -1)
+    {
+        Debug.Log("STARTED CROSSING");
+        if (gene != foreginGene.gene) return null;
+        Genotype crossedGenotype = new Genotype(gene, allels);
+
+        AllelPair[] combinations = new AllelPair[4]
+        {
+            new AllelPair(allels.firstAllel, foreginGene.allels.firstAllel),
+            new AllelPair(allels.secondAllel, foreginGene.allels.firstAllel),
+            new AllelPair(allels.firstAllel, foreginGene.allels.secondAllel),
+            new AllelPair(allels.secondAllel, foreginGene.allels.secondAllel)
+        };
+
+        int random = possibility == -1 ? Random.Range(0, 4) : possibility;
+
+        Debug.Log("CROSSING RESULT: " + random);
+
+        crossedGenotype.allels = combinations[random];
+
+        Debug.Log(crossedGenotype.allels.GetName());
+
+        return crossedGenotype;
     }
 }

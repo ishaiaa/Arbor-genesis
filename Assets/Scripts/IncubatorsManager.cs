@@ -38,6 +38,8 @@ public class IncubatorsManager : MonoBehaviour
 
     public void OnIncubatorRightClick(int incubatorID)
     {
+        Debug.Log(incubators[incubatorID].currentState);
+
         selectedIncubator = incubatorID;
         if (incubators[incubatorID].currentState == IncubatorState.Grown)
         {
@@ -55,5 +57,11 @@ public class IncubatorsManager : MonoBehaviour
     {
         if (selectedIncubator == -1) return;
         incubators[selectedIncubator].Plant(item);
+    }
+
+    public void Seed(Item item)
+    {
+        if (selectedIncubator == -1) return;
+        incubators[selectedIncubator].Seed(item);
     }
 }

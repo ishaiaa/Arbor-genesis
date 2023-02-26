@@ -30,7 +30,7 @@ public class InventoryDisplay : MonoBehaviour
             {
                 continue;
             }
-            if(typeReference != -1 && item.itemTypeReference != typeReference)
+            if(typeReference != -1 && itemTypes[item.itemTypeReference].relatedTo != typeReference)
             {
                 continue;
             }

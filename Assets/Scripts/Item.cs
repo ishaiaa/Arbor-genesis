@@ -51,4 +51,26 @@ public class Item
         
         return returnItem;
     }
+
+    public Item CrossGenotypes(Item item)
+    {
+        Item newItem = this.Clone();
+
+        if (itemGenotype.Length != newItem.itemGenotype.Length) return null;
+
+        List<Genotype> newGenotype = new List<Genotype>();
+ 
+        foreach(Genotype genes in newItem.itemGenotype)
+        {
+            Genotype myGenes = this.GetGenotypeData(genes.gene);
+            if (myGenes == null) return null;
+
+            Genotype test = genes.CrossGenotype(myGenes);
+            Debug.Log(test.allels.GetName());
+            newGenotype.Add(test);
+        }
+
+        newItem.itemGenotype = newGenotype.ToArray();
+        return newItem;
+    }
 }

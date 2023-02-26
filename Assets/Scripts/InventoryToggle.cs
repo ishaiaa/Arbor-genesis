@@ -75,6 +75,7 @@ public class InventoryToggle : MonoBehaviour
     {
         isOpen = !isOpen;
         if (canvasData.selectedRoom == focusRoom) inventoryDisplay.UpdateInventoryDisplay();
+        inventoryInteraction.CancelInteractionOnly();
         ResetTimer();
     }
 
