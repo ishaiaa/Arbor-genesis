@@ -25,7 +25,7 @@ public class Item
     public bool Equals(Item comparedItem)
     {
         if (itemTypeReference != comparedItem.itemTypeReference)        return false;
-        if (description != comparedItem.description)                    return false;
+        if (!description.Equals(comparedItem.description))                    return false;
         if (isGenotypeVisible != comparedItem.isGenotypeVisible)        return false;
         if (itemGenotype.Length != comparedItem.itemGenotype.Length)    return false;
 
@@ -42,7 +42,7 @@ public class Item
     public bool EqualsStrict(Item comparedItem)
     {
         if (itemTypeReference != comparedItem.itemTypeReference)        return false;
-        if (description != comparedItem.description)                    return false;
+        if (!description.Equals(comparedItem.description))                    return false;
         if (isGenotypeVisible != comparedItem.isGenotypeVisible)        return false;
         if (itemGenotype.Length != comparedItem.itemGenotype.Length)    return false;
         if (recievedOnDay != comparedItem.recievedOnDay)                return false;
@@ -89,13 +89,13 @@ public class Item
     {
         Item newItem = this.Clone();
 
-        if (itemGenotype.Length != newItem.itemGenotype.Length) return null;
+        if (item.itemGenotype.Length != newItem.itemGenotype.Length) return null;
 
         List<Genotype> newGenotype = new List<Genotype>();
  
         foreach(Genotype genes in newItem.itemGenotype)
         {
-            Genotype myGenes = this.GetGenotypeData(genes.gene);
+            Genotype myGenes = item.GetGenotypeData(genes.gene);
             if (myGenes == null) return null;
 
             Genotype test = genes.CrossGenotype(myGenes);

@@ -16,6 +16,8 @@ public class QuestManager : MonoBehaviour
         activeQuest = questID;
         Quest selectedQuest = gameManager.questList[questID-1];
 
+        gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.ButtonClick, 0.5f);
+
         selectedQuest.Activate(dayCycle.dayNumber);
 
         foreach(Item item in selectedQuest.startingItems)
@@ -40,10 +42,28 @@ public class QuestManager : MonoBehaviour
         inventoryDisplay.UpdateInventoryDisplay();
     }
 
+    public void DetermineActiveQuest()
+    {
+        int testID = 1;
+
+        foreach (Quest quest in gameManager.questList)
+        {
+            if (quest.status == QuestStatus.Active)
+            {
+                activeQuest = testID;
+                return;
+            }
+            testID++;
+        }
+        return;
+    }
+
     public void ClickInteract()
     {
         Debug.Log("QUEST CLICK" + activeQuest);
-        if(activeQuest == -1)
+        gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.ButtonClick, 1.0f);
+
+        if (activeQuest == -1)
         {
             Debug.Log("QUEST SIE ROZPOCZYNA");
             int ids = 1;
@@ -66,11 +86,15 @@ public class QuestManager : MonoBehaviour
         bool result = VerifyItemsCriteria();
         if (result)
         {
+            gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.ButtonClick, 1.0f);
             CompleteQuest(activeQuest);
             questBook.UpdatePageContent(activeQuest);
             UnlockQuest(activeQuest + 1);
             activeQuest = -1;
+            return;
         }
+        gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.ButtonClickError, 1.0f);
+
     }
 
     void UnlockQuest(int number)
@@ -102,7 +126,7 @@ public class QuestManager : MonoBehaviour
             {
                 Item inventoryItem = gameManager.inventory.items[i];
                 if (itemCriteria.itemTypeReference != inventoryItem.itemTypeReference) continue;
-
+                if (itemCriteria.geneCriterias.Length > 0 && !inventoryItem.isGenotypeVisible) continue;
                 bool doAllGenesMatch = true;
 
                 foreach (GeneCriteria geneCriteria in itemCriteria.geneCriterias)
@@ -116,6 +140,8 @@ public class QuestManager : MonoBehaviour
 
 
                     if (geneCriteria.IsCompatabile(genotype.allels)) continue;
+                    doAllGenesMatch = false;
+
                 }
 
                 if (doAllGenesMatch)

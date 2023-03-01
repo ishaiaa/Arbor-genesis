@@ -9,10 +9,12 @@ public class MainMenu : MonoBehaviour
 {
 
     [Header("Volume Setting")]
-    [SerializeField] public Text volumeTextValue = null;
     [SerializeField] private Slider volumeSlider = null;
     [SerializeField] public float defaultVolume = 0.80f;
     [SerializeField] public Slider volumeEffectsSlider = null;
+    [SerializeField] public Text musicTextValue = null;
+    [SerializeField] public Text sfxTextValue = null;
+
 
     [Header("Confirmation")]
     [SerializeField] private GameObject confirmationPrompt = null;
@@ -35,10 +37,21 @@ public class MainMenu : MonoBehaviour
             if(settings != null)
             {
                 SettingsConf settingsConf = settings.GetComponent<SettingsConf>();
-                settingsConf.musicVolume = 100f;
-                settingsConf.sfxVolume = 100f;
+                settingsConf.musicVolume = 1.0f;
+                settingsConf.sfxVolume = 1.0f;
             }
         }
+
+        //Ustawienie sliderów, jeœli settingsconf ju¿ istnieje
+
+        float musicVolume = source.GetComponent<SettingsConf>().musicVolume;
+        float sfxVolume = source.GetComponent<SettingsConf>().sfxVolume;
+        
+        SetVolume(musicVolume);
+        SetVolume(sfxVolume);
+
+        volumeSlider.value = musicVolume;
+        volumeEffectsSlider.value = sfxVolume;
     }
 
     // Update is called once per frame
@@ -54,18 +67,31 @@ public class MainMenu : MonoBehaviour
 
     public void QuitGame()
     {
-        Debug.Log("Quit!");
         Application.Quit();
+    }
+
+    public void ClearSaveData()
+    {
+        SaveSystem.DeleteGameSave();
     }
 
     public void SetVolume(float volume)
     {
-        AudioListener.volume = volume * 10;
-        //volumeTextValue.text = volume.ToString("0.0");
+        GameObject.Find("AudioSource").GetComponent<AudioSource>().volume = volume;
+        musicTextValue.text = string.Format("{0}%", (int)(volume*100));
+
+        GameObject settings = GameObject.Find("SettingsConf") ?? null;
+        if (settings != null)
+        {
+            SettingsConf settingsConf = settings.GetComponent<SettingsConf>();
+            settingsConf.musicVolume = volume;
+        }
     }
 
     public void UpdateSFXVolume(float value)
     {
+        sfxTextValue.text = string.Format("{0}%", (int)(value *100));
+
         GameObject settings = GameObject.Find("SettingsConf") ?? null;
         if (settings != null)
         {
@@ -74,11 +100,11 @@ public class MainMenu : MonoBehaviour
         }
     }
 
-    public void VolumeApply()
+/*    public void VolumeApply()
     {
         volumeIsSet = AudioListener.volume;
         PlayerPrefs.SetFloat("masterVolume", AudioListener.volume);
-    }
+    }*/
 
     public IEnumerator ConfirmationBox()
     {
@@ -87,7 +113,7 @@ public class MainMenu : MonoBehaviour
         confirmationPrompt.SetActive(false);
     }
 
-    public void SavePlayer()
+    /*public void SavePlayer()
     {
         SaveSystem.SavePlayer(this);
     }
@@ -97,5 +123,5 @@ public class MainMenu : MonoBehaviour
         PlayerData data = SaveSystem.LoadPlayer();
 
         volumeIsSet = data.volumeIsSet;
-    }
+    }*/
 }

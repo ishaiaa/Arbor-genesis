@@ -33,12 +33,15 @@ public class QuestBook : MonoBehaviour
         {
             questNumberValue += direction;
             UpdateArrows();
+            gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.PageTurn, 0.5f);
             UpdatePageContent(questNumberValue);
         }
     }
 
     public void UpdatePageContent(int page)
     {
+        UpdateQuestCount();
+
         //Description
         Quest questData = gameManager.questList[page - 1];
         questNumber.text = string.Format("{0}. {1}", page, questData.title);
@@ -102,7 +105,6 @@ public class QuestBook : MonoBehaviour
 
     void Start()
     {
-        UpdateQuestCount();
         UpdatePageContent(1);
     }
 

@@ -9,6 +9,8 @@ public class GeneMachine : MonoBehaviour
     public void ClickInteract()
     {
         gameObject.GetComponent<InventoryInteraction>().StartInteraction(InteractionType.Researching);
+        gameObject.GetComponent<SoundEffects>().PlaySound(SoundInteractions.MachineOpen, 1.0f);
+
         interactionInventory.UpdateInventoryDisplay(Types.Plant, -2);
         return;
     }
@@ -21,6 +23,8 @@ public class GeneMachine : MonoBehaviour
         if (randomChance == 0)
         {
             gameManager.inventory.RemoveItem(item);
+            gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.MachineError, 0.5f);
+
             Debug.Log("ITEM DESTROYED !!!!!");
             return;
         }
@@ -45,6 +49,8 @@ public class GeneMachine : MonoBehaviour
         pollenItemReference.itemTypeReference = pollenID;
 
         item.isGenotypeVisible = true;
+
+        gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.MachineSuccess, 0.5f);
 
         foreach (Item inventoryItem in gameManager.inventory.items)
         {

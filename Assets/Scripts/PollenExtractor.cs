@@ -9,6 +9,7 @@ public class PollenExtractor : MonoBehaviour
     public void ClickInteract()
     {
         gameObject.GetComponent<InventoryInteraction>().StartInteraction(InteractionType.Extracting);
+        gameObject.GetComponent<SoundEffects>().PlaySound(SoundInteractions.TableInteraction, 1.0f);
         interactionInventory.UpdateInventoryDisplay(Types.Plant);
         return;
     }
@@ -16,6 +17,8 @@ public class PollenExtractor : MonoBehaviour
     public void ExtractGenotype(Item item)
     {
         GameManager gameManager = gameObject.GetComponent<GameManager>();
+
+        gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.PollenExtract, 0.9f);
 
         int pollenID = -1;
 

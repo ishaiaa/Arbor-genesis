@@ -6,15 +6,27 @@ public class GlassLid : MonoBehaviour
 {
     float time = 0f;
     public RectTransform lid;
+    public SoundEffects sfx;
 
     PositionConfig closed = new PositionConfig(new Vector2(0, 0), new Vector2(0,0), new Vector2(1, 1));
     PositionConfig open = new PositionConfig(new Vector2(0, 0), new Vector2(0,1), new Vector2(1, 2));
 
     bool state = false;
 
+    private void Start()
+    {
+        sfx = GameObject.Find("GameManager").GetComponent<SoundEffects>();
+    }
+
     public void ToggleHover(bool isHovering)
     {
         state = isHovering;
+        if(state)
+        {
+            sfx.PlaySound(SoundInteractions.GlassHover, 0.5f);
+            return;
+        }
+        sfx.PlaySound(SoundInteractions.GlassHover, 0.6f);
     }
 
     public void UpdatePosition(float time)

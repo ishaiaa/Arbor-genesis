@@ -10,6 +10,26 @@ public class IncubatorsManager : MonoBehaviour
     public InventoryInteraction inventoryInteraction;
     public int selectedIncubator = -1;
 
+    private void Start()
+    {
+        GameManager gameManager = inventoryInteraction.GetComponent<GameManager>();
+
+        if (gameManager.saveData == null) return;
+
+        int incubatorID = 0;
+
+        foreach(Incubator inc in incubators)
+        {
+            IncubatorSaveState iss = gameManager.saveData.incubatorsData[incubatorID];
+            inc.currentItem = iss.currentItem;
+            inc.pollenItem = iss.pollenItem;
+            inc.currentState = iss.currentState;
+
+            inc.UpdateSprite();
+
+            incubatorID++;
+        }
+    }
 
     public void OnIncubatorLeftClick(int incubatorID)
     {

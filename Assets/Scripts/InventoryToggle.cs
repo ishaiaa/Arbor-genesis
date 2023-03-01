@@ -27,6 +27,8 @@ public class InventoryToggle : MonoBehaviour
     public InventoryDisplay inventoryDisplay;
     public InteractionType[] interactionOverrides;
 
+    public bool isQuestBook = false;
+
     float time = 0f;
 
     bool isOpen = false;
@@ -76,6 +78,16 @@ public class InventoryToggle : MonoBehaviour
         isOpen = !isOpen;
         if (canvasData.selectedRoom == focusRoom) inventoryDisplay.UpdateInventoryDisplay();
         inventoryInteraction.CancelInteractionOnly();
+        if (isQuestBook)
+        {
+            gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.DeskOpen, 1.0f);
+        }
+        else
+        {
+            if (isOpen)  gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.StashOpen, 1.0f);
+            if (!isOpen) gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.StashClose, 1.0f);
+
+        }
         ResetTimer();
     }
 

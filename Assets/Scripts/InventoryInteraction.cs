@@ -28,6 +28,9 @@ public class InventoryInteraction : MonoBehaviour
     public void InventorySlotClick(GameObject eventTrigger)
     {
         Debug.Log("Click " + isInteracting);
+
+        gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.ItemSelect, 1.0f);
+
         if (!isInteracting) return;
 
 

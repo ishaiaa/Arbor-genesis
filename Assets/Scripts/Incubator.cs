@@ -49,7 +49,7 @@ public class Incubator : MonoBehaviour
         incubatorsManager.OnIncubatorRightClick(incubatorID);
     }
 
-    void UpdateSprite()
+    public void UpdateSprite()
     {
         if(currentState == IncubatorState.Empty || currentItem == null)
         {
@@ -116,6 +116,8 @@ public class Incubator : MonoBehaviour
         plant.description = "Roœlina wychodowana w inkubatorze";
         plant.recievedOnDay = gameManager.GetComponent<DayCycle>().dayNumber;
 
+        gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.Plant, 1.0f);
+
         currentItem = plant;
         currentState = IncubatorState.Sprouting;
 
@@ -131,6 +133,8 @@ public class Incubator : MonoBehaviour
         int plantReference = itemTypes[item.itemTypeReference].relatedTo;
 
         if (plantReference != currentItem.itemTypeReference) return;
+
+        gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.Plant, 1.0f);
 
         pollenItem = item;
 
@@ -156,6 +160,8 @@ public class Incubator : MonoBehaviour
 
             currentItem = null;
             currentState = IncubatorState.Empty;
+            gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.Harvest, 1.0f);
+
             UpdateSprite();
 
         }
@@ -177,6 +183,8 @@ public class Incubator : MonoBehaviour
 
             currentItem = null;
             currentState = IncubatorState.Empty;
+            gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.SeedHarvest, 1.0f);
+
             UpdateSprite();
         }
     }

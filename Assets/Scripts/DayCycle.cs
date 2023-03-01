@@ -14,13 +14,8 @@ public class DayCycle : MonoBehaviour
 
     float time = 1f;
     bool sleepEnded = true;
-    
-    void Start()
-    {
-        AnnounceDay();
-    }
 
-    void AnnounceDay()
+    public void AnnounceDay()
     {
         string dayText = "Dzieñ " + dayNumber;
         titleBanner.CallToast(dayText, 2f);
@@ -29,6 +24,7 @@ public class DayCycle : MonoBehaviour
     public void SleepThroughNight()
     {
         time = 0f;
+        gameManager.GetComponent<SoundEffects>().PlaySound(SoundInteractions.BedSelect, 1.0f);
         sleepEnded = false;
         gameManager.isInputEnabled = false;
         blindingPanel.raycastTarget = true;

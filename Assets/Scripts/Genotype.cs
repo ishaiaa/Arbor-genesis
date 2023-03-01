@@ -22,6 +22,8 @@ public class AllelPair
         this.secondAllel = second;
     }
 
+    public AllelPair() { }
+
     public string GetName()
     {
         if (firstAllel != secondAllel)      return "Heterozygota";
@@ -48,6 +50,8 @@ public class Genotype
         gene = type;
         allels = genesPair;
     }
+
+    public Genotype() {}
 
     public Genotype CrossGenotype(Genotype foreginGene, int possibility = -1)
     {

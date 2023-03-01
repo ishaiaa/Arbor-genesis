@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 505819216138062643}
   - component: {fileID: 505819216138062654}
   - component: {fileID: 505819216138062641}
+  - component: {fileID: 7437291698344124460}
   m_Layer: 5
   m_Name: ItemSlot
   m_TagString: Untagged
@@ -170,6 +171,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &7437291698344124460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 505819216138062645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1feb58a40a0482d45ad7ef2316892e28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &505819216351331267
 GameObject:
   m_ObjectHideFlags: 0
