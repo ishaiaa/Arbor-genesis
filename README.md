@@ -18,15 +18,6 @@ Grow flowers, study their genotypes, and experiment with cross-pollination as yo
 
 ![Quest book showing objectives and progress](readme_assets/questbook.png)
 
-## How to play
-
-- Click an empty incubator and choose seeds from your inventory to plant them.
-- Advance to the next day to let growing plants progress.
-- Click a grown plant and choose compatible pollen to cross it.
-- Right-click a grown or seeded plant to harvest it.
-- Use the laboratory machines to extract pollen and research plant genotypes.
-- Complete the objectives in the quest book to progress.
-
 ## Presentation
 
 [Watch the YouTube presentation](https://www.youtube.com/watch?v=AT5O345C1CM)
